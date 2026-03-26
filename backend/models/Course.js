@@ -124,7 +124,6 @@ const courseSchema = new mongoose.Schema({
 });
 
 courseSchema.index({ title: 'text', description: 'text', category: 'text' });
-courseSchema.index({ courseCode: 1 });
 courseSchema.index({ isFree: 1, isPublished: 1 });
 
 module.exports = mongoose.model('Course', courseSchema);
