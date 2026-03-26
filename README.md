@@ -1,12 +1,49 @@
-# 🎓 SmartTutor AI
+# 🎓 SmartTutor AI - AI-Powered Personalized Learning Platform
 
-**Enterprise AI-Powered Personalized Learning Platform**
+> **Enterprise-Grade Learning Management System with Adaptive AI, Live Video Classes, Gamification & Multilingual Support**
 
-SmartTutor AI is a full-stack learning management system that leverages Google Gemini AI for personalized education, featuring adaptive learning, live video classes, gamification, and multilingual support.
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)](https://react.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=node.js)](https://nodejs.org/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb)](https://www.mongodb.com/)
+[![Express](https://img.shields.io/badge/Express.js-4.x-000000?logo=express)](https://expressjs.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss)](https://tailwindcss.com/)
+[![Google Gemini](https://img.shields.io/badge/Google_Gemini-2.0-4285F4?logo=google)](https://gemini.google.com/)
+[![Razorpay](https://img.shields.io/badge/Razorpay-Payments-0202B3)](https://razorpay.com/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ---
 
-## 🏗️ Tech Stack
+## 📋 Table of Contents
+
+1. [Overview](#overview)
+2. [Key Features](#key-features)
+3. [Tech Stack](#tech-stack)
+4. [Project Structure](#project-structure)
+5. [Database Schema](#database-schema)
+6. [API Documentation](#api-documentation)
+7. [Quick Start](#quick-start)
+8. [Environment Variables](#environment-variables)
+9. [Deployment](#deployment)
+10. [Screenshots](#screenshots)
+11. [Contributing](#contributing)
+12. [License](#license)
+
+---
+
+## 🎯 Overview
+
+**SmartTutor AI** is a comprehensive, AI-powered learning management platform designed for modern education. It connects **Students**, **Teachers**, and **Administrators** in a unified ecosystem with intelligent features:
+
+- 🤖 **Google Gemini AI** integration for personalized learning assistance
+- 📹 **Live video classes** via Jitsi Meet integration
+- 🎮 **Gamification** with XP, badges, levels, and leaderboards
+- 💳 **Secure payments** through Razorpay (India-focused)
+- 🌐 **Multilingual support** (English, Hindi, Telugu, Tamil, Bengali)
+- 📊 **Real-time analytics** and adaptive learning recommendations
+
+---
+
+## ✨ Key Features
 
 | Layer | Technology |
 |-------|-----------|
@@ -21,7 +58,70 @@ SmartTutor AI is a full-stack learning management system that leverages Google G
 
 ---
 
-## 📁 Project Structure
+### 🔐 Authentication & Security
+- **JWT-based authentication** with bcrypt password hashing
+- **Role-Based Access Control (RBAC)**: Admin, Teacher, Student
+- **Auto-generated unique IDs**: ST-XXXXXXXX, TC-XXXXXXXX, AD-XXXXXXXX
+- **Rate limiting** protection on auth endpoints
+- **Session tracking** and activity logs
+- **Password validation**: min 8 chars, secure hashing with salt rounds
+
+### 👨‍💼 Admin Panel
+- **User Management**: Add/remove students and teachers
+- **Course Management**: Create courses with auto-generated course codes
+- **Multi-teacher Assignment**: Assign multiple teachers per course
+- **Video Management**: Upload YouTube and local video links with sequence ordering
+- **Pricing Control**: Set free or paid courses with Razorpay integration
+- **System Analytics**: Dashboard with key metrics and student performance
+- **Badge Management**: Create and manage gamification badges
+- **Poster Management**: Manage promotional carousel content
+
+### �‍🏫 Teacher Panel
+- **Lesson Creation**: Text, video, and mixed content types
+- **Video Management**: 
+  - 4-grid video form: YouTube URL, Local URL, Sequence Order, Title/Description
+  - Validation: At least one link required, unique sequential ordering
+  - Support for both YouTube embeds and local video files
+- **Quiz Builder**: 
+  - Multiple question types: MCQ, Fill-in-blank, Drag-and-drop
+  - Timed quizzes with configurable time limits
+  - Multiple attempts with max limit setting
+  - Passing score configuration
+  - Auto-grading with instant feedback
+- **Live Classes**: Schedule and conduct via Jitsi Meet
+- **Student Analytics**: Track progress per course
+- **AI Teaching Assistant**: Context-aware chatbot for teaching support
+
+### 🎓 Student Panel
+- **Course Discovery**: Browse with search and filter capabilities
+- **Enrollment**: Free courses (limit: 5) or paid via Razorpay
+- **Course Videos Section**:
+  - View all uploaded videos with sequence ordering
+  - Inline video player (YouTube embeds + local videos)
+  - Play in new tab option
+  - Video progress tracking
+- **Lesson Viewer**:
+  - Text, video, and mixed content support
+  - Multilingual content translation
+  - **Flexible Complete Button**: 
+    - Disabled until 80% of video watched
+    - Progress indicator showing % watched
+    - Auto-enables when video completes
+  - Resources and attachments support
+- **Quiz System**:
+  - Multiple question types with instant grading
+  - XP rewards based on performance
+  - Fraud detection for suspicious patterns
+  - Retake capability for improvement
+- **Progress Tracking**: Visual charts, daily activity logs
+- **Gamification**:
+  - XP system (+15 per lesson, +20-70 per quiz)
+  - 6 badge tiers: Common → Legendary
+  - Daily streak tracking
+  - Global leaderboard
+- **AI Learning Assistant**: Doubt solving and personalized recommendations
+- **Live Classes**: Join scheduled video sessions
+- **Course Teachers Section**: View all assigned teachers with contact info
 
 ```
 SmartTutor-AI/
@@ -65,11 +165,22 @@ SmartTutor-AI/
 # Backend setup
 cd backend
 cp .env.example .env
-# Edit .env with your credentials:
-#   MONGODB_URI=your_mongo_connection_string
-#   GEMINI_API_KEY=your_gemini_key
-#   RAZORPAY_KEY_ID=your_razorpay_key
-#   RAZORPAY_KEY_SECRET=your_razorpay_secret
+```
+
+Edit `.env` with your credentials:
+```env
+PORT=5000
+MONGODB_URI=mongodb+srv://pratyushkumarvicky21_db_user:HLVrNyTVoP31CvsT@cluster0.zlx8qq1.mongodb.net/smarttutor?retryWrites=true&w=majority&appName=Cluster0
+JWT_SECRET=your_super_secret_jwt_key_here_min32chars
+JWT_EXPIRES_IN=7d
+GEMINI_API_KEY=your_google_gemini_api_key
+RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxx
+RAZORPAY_KEY_SECRET=your_razorpay_secret
+ADMIN_EMAIL=admin@smarttutor.com
+ADMIN_PASSWORD=SmartTutor@Admin2026
+ADMIN_NAME=System Administrator
+CLIENT_URL=http://localhost:5173
+JITSI_DOMAIN=meet.jit.si
 ```
 
 ### 2. Install Dependencies
