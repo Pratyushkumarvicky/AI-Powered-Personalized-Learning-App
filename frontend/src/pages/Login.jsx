@@ -14,14 +14,19 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    console.log('🚀 Form submitted - handleSubmit called');
+    console.log('📡 API URL:', import.meta.env.VITE_API_URL);
     setLoading(true);
     try {
+      console.log('📤 Calling login function...');
       const user = await login(form.email, form.password);
+      console.log('✅ Login successful, user:', user);
       toast.success(`Welcome back, ${user.name}!`);
       if (user.role === 'admin') navigate('/admin');
       else if (user.role === 'teacher') navigate('/teacher');
       else navigate('/student');
     } catch (error) {
+      console.error('❌ Login failed:', error);
       toast.error(error.response?.data?.message || 'Login failed. Please try again.');
     }
     setLoading(false);

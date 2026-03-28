@@ -24,12 +24,19 @@ export const AuthProvider = ({ children }) => {
   }, [token]);
 
   const login = async (email, password) => {
-    const { data } = await API.post('/auth/login', { email, password });
-    localStorage.setItem('smarttutor_token', data.data.token);
-    localStorage.setItem('smarttutor_user', JSON.stringify(data.data.user));
-    setToken(data.data.token);
-    setUser(data.data.user);
-    return data.data.user;
+    console.log('🔐 Login triggered:', { email });
+    try {
+      const { data } = await API.post('/auth/login', { email, password });
+      console.log('✅ Login API response:', data);
+      localStorage.setItem('smarttutor_token', data.data.token);
+      localStorage.setItem('smarttutor_user', JSON.stringify(data.data.user));
+      setToken(data.data.token);
+      setUser(data.data.user);
+      return data.data.user;
+    } catch (error) {
+      console.error('❌ Login API error:', error.response?.data || error.message);
+      throw error;
+    }
   };
 
   const register = async (name, email, password, role) => {
